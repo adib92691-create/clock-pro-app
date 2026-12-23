@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="AIGC" content="{&quot;Label&quot;:&quot;1&quot;,&quot;ContentProducer&quot;:&quot;CherryStudio&quot;,&quot;ProduceID&quot;:&quot;01a2a388-a084-774c-b7b3-7a53105b1581&quot;,&quot;ReservedCode1&quot;:&quot;&quot;,&quot;ContentPropagator&quot;:&quot;CherryStudio&quot;,&quot;PropagateID&quot;:&quot;01a2a388-a084-774c-b7b3-7a53105b1581&quot;,&quot;ReservedCode2&quot;:&quot;&quot;}"><meta name="author" content="Cherry Studio">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="Clock Pro — a beautifully focused alarm, stopwatch and world clock designed around your time and style.">
+  <title>Clock Pro — Your Time, Your Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --bg: #050608;
+      --surface: #0b0e13;
+      --surface-2: #10151d;
+      --text: #f5f8fc;
+      --muted: #8e9bae;
+      --dim: #5d6b7d;
+      --neon: #00b8ff;
+      --neon-bright: #63e3ff;
+      --neon-deep: #0077ff;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(99, 227, 255, 0.28);
+      --font-body: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Space Grotesk", "Manrope", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--neon); color: #00131a; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    svg { display: block; }
+
+    :focus-visible {
+      outline: 2px solid var(--neon-bright);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -70px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--neon-bright);
+      color: #00131a;
+      font-size: 0.85rem;
+      font-weight: 800;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .bg-grid,
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 55% 32%, #000 8%, transparent 72%);
+      mask-image: radial-gradient(ellipse 80% 70% at 55% 32%, #000 8%, transparent 72%);
+    }
+
+    .bg-glow {
+      z-index: -3;
+      background:
+        radial-gradient(ellipse 50% 46% at 78% 18%, rgba(0, 184, 255, 0.18), transparent 70%),
+        radial-gradient(ellipse 42% 44% at 12% 72%, rgba(0, 110, 255, 0.11), transparent 74%),
+        radial-gradient(ellipse 36% 34% at 50% 105%, rgba(0, 184, 255, 0.08), transparent 72%),
+        var(--bg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, background 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .btn-primary {
+      padding: 16px 27px;
+      background: linear-gradient(135deg, #89edff 0%, var(--neon) 48%, var(--neon-deep) 100%);
+      color: #001018;
+      font-size: 1rem;
+      box-shadow: 0 14px 44px rgba(0, 184, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 20px 56px rgba(0, 184, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-primary:active { transform: translateY(-1px) scale(0.99); }
+
+    .btn-nav {
+      padding: 11px 17px;
+      background: rgba(0, 184, 255, 0.12);
+      border: 1px solid rgba(99, 227, 255, 0.32);
+      color: #dcf8ff;
+      font-size: 0.86rem;
+      gap: 8px;
+    }
+
+    .btn-nav svg { width: 15px; height: 15px; }
+
+    .btn-nav:hover {
+      background: var(--neon);
+      border-color: var(--neon);
+      color: #00131a;
+      box-shadow: 0 8px 28px rgba(0, 184, 255, 0.32);
+    }
+
+    .btn-full { width: 100%; }
+
+    /* Navigation */
+    .site-header {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .nav {
+      pointer-events: auto;
+      width: min(1160px, 100%);
+      height: 64px;
+      margin: 0 auto;
+      padding: 0 10px 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-radius: 999px;
+      background: rgba(7, 10, 14, 0.72);
+      box-shadow: 0 14px 45px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.055);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      backdrop-filter: blur(20px) saturate(140%);
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav.is-scrolled {
+      border-color: rgba(99, 227, 255, 0.16);
+      background: rgba(6, 9, 13, 0.88);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.5), 0 0 34px rgba(0, 184, 255, 0.06);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #7aeaff 0%, #00b8ff 55%, #0077ff 100%);
+      color: #00151f;
+      box-shadow: 0 0 26px rgba(0, 184, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .brand-mark svg { width: 20px; height: 20px; }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .brand-name span { color: var(--neon-bright); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.035);
+    }
+
+    .nav-link {
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: #8290a3;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: color 0.24s ease, background 0.24s ease;
+    }
+
+    .nav-link:hover { color: #fff; }
+
+    .nav-link.is-active {
+      background: rgba(255, 255, 255, 0.075);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: min(1200px, 100%);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 148px 24px 70px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      align-items: center;
+      gap: 32px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      padding: 8px 13px 8px 11px;
+      border: 1px solid rgba(99, 227, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(0, 184, 255, 0.07);
+      color: #b3f0ff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-bright);
+      box-shadow: 0 0 0 5px rgba(99, 227, 255, 0.11), 0 0 16px rgba(99, 227, 255, 0.9);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 760px;
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 7.3vw, 6.75rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.068em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(102deg, #ffffff 0%, #91ecff 28%, #00b8ff 62%, #6d98ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 28px rgba(0, 184, 255, 0.15));
+    }
+
+    .hero-lede {
+      max-width: 545px;
+      margin: 28px 0 0;
+      color: #96a3b6;
+      font-size: clamp(1rem, 1.35vw, 1.13rem);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px 24px;
+      margin-top: 34px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #7e8c9f;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-meta i {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #3b4a5d;
+    }
+
+    /* Phone mockup */
+    .phone-stage {
+      position: relative;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .phone-stage::before {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 184, 255, 0.25) 0%, rgba(0, 184, 255, 0.06) 42%, transparent 70%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orbit-one {
+      width: 470px;
+      height: 470px;
+      border: 1px solid rgba(99, 227, 255, 0.11);
+      border-top-color: rgba(99, 227, 255, 0.52);
+      border-right-color: transparent;
+      animation: spin 24s linear infinite;
+    }
+
+    .orbit-two {
+      width: 570px;
+      height: 570px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-left-color: rgba(0, 184, 255, 0.26);
+      border-bottom-color: transparent;
+      animation: spinReverse 34s linear infinite;
+    }
+
+    .phone {
+      position: relative;
+      z-index: 2;
+      width: 296px;
+      height: 604px;
+      padding: 10px;
+      border-radius: 52px;
+      background: linear-gradient(145deg, #26313d 0%, #0c1117 32%, #06080b 100%);
+      box-shadow:
+        0 55px 110px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.085),
+        0 0 74px rgba(0, 184, 255, 0.17),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+      transform: rotate(2.5deg);
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s ease;
+    }
+
+    .phone:hover {
+      transform: rotate(0deg) translateY(-5px);
+      box-shadow:
+        0 65px 120px rgba(0, 0, 0, 0.76),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 0 92px rgba(0, 184, 255, 0.23),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    }
+
+    .phone-screen {
+      position: relative;
+      height: 100%;
+      padding: 16px 18px 13px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 42px;
+      background:
+        radial-gradient(120% 70% at 82% 0%, rgba(0, 184, 255, 0.25), transparent 56%),
+        linear-gradient(180deg, #0a1119 0%, #05070a 74%);
+    }
+
+    .phone-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 0.65px, transparent 0.65px);
+      background-size: 15px 15px;
+      opacity: 0.22;
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 72%);
+      mask-image: linear-gradient(to bottom, #000, transparent 72%);
+      pointer-events: none;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      z-index: 6;
+      width: 88px;
+      height: 24px;
+      border-radius: 999px;
+      background: #010203;
+      transform: translateX(-50%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+    }
+
+    .dynamic-island::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1b4f74, #07111e 65%);
+    }
+
+    .phone-status {
+      position: relative;
+      z-index: 5;
+      height: 24px;
+      margin-bottom: 15px;
+      padding: 0 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #effcff;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-icons svg { width: 13px; height: 13px; }
+
+    .app-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #93a8ba;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .app-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neon-bright);
+      box-shadow: 0 0 12px rgba(99, 227, 255, 0.95);
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(99, 227, 255, 0.28);
+      border-radius: 50%;
+      background: rgba(0, 184, 255, 0.11);
+      color: #c4f4ff;
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+
+    .clock-hero {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6px 4px 16px;
+    }
+
+    .phone-time {
+      display: flex;
+      align-items: baseline;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 3.55rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      letter-spacing: -0.065em;
+      line-height: 1;
+      text-shadow: 0 0 32px rgba(0, 184, 255, 0.22);
+    }
+
+    .time-colon {
+      margin: 0 0.02em;
+      color: var(--neon-bright);
+      animation: blinkColon 2s steps(1, end) infinite;
+    }
+
+    .phone-time .seconds {
+      align-self: flex-start;
+      margin: 8px 0 0 6px;
+      color: var(--neon-bright);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .phone-date {
+      margin: 12px 0 0;
+      color: #8192a5;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+    }
+
+    .next-alarm {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      padding: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.045);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+
+    .alarm-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: rgba(0, 184, 255, 0.13);
+      color: var(--neon-bright);
+    }
+
+    .alarm-icon svg { width: 17px; height: 17px; }
+
+    .alarm-copy {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .alarm-copy span {
+      color: #728397;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .alarm-copy strong {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 4px;
+      color: #f0fbff;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .alarm-copy em {
+      color: var(--neon-bright);
+      font-family: var(--font-body);
+      font-size: 0.56rem;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .toggle {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      padding: 2px;
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #1b2430;
+      cursor: pointer;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .toggle span {
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #7d8998;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s ease;
+    }
+
+    .toggle.is-on {
+      background: rgba(0, 184, 255, 0.68);
+      box-shadow: 0 0 15px rgba(0, 184, 255, 0.34);
+    }
+
+    .toggle.is-on span {
+      background: #fff;
+      transform: translateX(16px);
+    }
+
+    .mini-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-card {
+      min-width: 0;
+      min-height: 72px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.033);
+    }
+
+    .mini-label {
+      color: #6d7f93;
+      font-size: 0.55rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .mini-card strong {
+      margin-top: 5px;
+      color: #e8f8ff;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .mini-sub {
+      margin-top: 2px;
+      color: #68798c;
+      font-size: 0.54rem;
+      white-space: nowrap;
+    }
+
+    .mini-line {
+      height: 3px;
+      margin-top: auto;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .mini-line span {
+      display: block;
+      width: 44%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--neon-deep), var(--neon-bright));
+      box-shadow: 0 0 10px rgba(99, 227, 255, 0.6);
+    }
+
+    .phone-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin-top: auto;
+      padding: 10px 9px 3px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #4f5f72;
+    }
+
+    .phone-nav svg { width: 18px; height: 18px; }
+
+    .phone-nav .is-active {
+      position: relative;
+      color: var(--neon-bright);
+      filter: drop-shadow(0 0 8px rgba(99, 227, 255, 0.55));
+    }
+
+    .phone-nav .is-active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--neon-bright);
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px rgba(99, 227, 255, 0.8);
+    }
+
+    .float-chip {
+      position: absolute;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      background: rgba(9, 13, 19, 0.88);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      animation: floatChip 5.2s ease-in-out infinite;
+    }
+
+    .float-chip small {
+      display: block;
+      color: #73859a;
+      font-size: 0.54rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .float-chip strong {
+      display: block;
+      margin-top: 2px;
+      color: #f2fcff;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      line-height: 1.15;
+    }
+
+    .chip-alarm { top: 86px; left: 2px; }
+    .chip-focus { right: 2px; bottom: 92px; animation-delay: -2.6s; }
+
+    .chip-icon {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(0, 184, 255, 0.13);
+      color: var(--neon-bright);
+    }
+
+    .chip-icon svg { width: 15px; height: 15px; }
+
+    .chip-ring {
+      position: relative;
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      background: conic-gradient(var(--neon-bright) 0 68%, rgba(255, 255, 255, 0.08) 68% 100%);
+    }
+
+    .chip-ring::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: #0b1118;
+    }
+
+    /* Features */
+    .features {
+      position: relative;
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 96px 24px 112px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--neon-bright);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--neon-bright);
+      box-shadow: 0 0 8px rgba(99, 227, 255, 0.8);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.45rem, 4.7vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.058em;
+    }
+
+    .section-desc {
+      max-width: 360px;
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      position: relative;
+      isolation: isolate;
+      min-height: 400px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.062) 0%, rgba(255, 255, 255, 0.022) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(310px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 184, 255, 0.17), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(99, 227, 255, 0.55), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(99, 227, 255, 0.29);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.43), 0 0 44px rgba(0, 184, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.075);
+    }
+
+    .feature-card:hover::before,
+    .feature-card:hover::after { opacity: 1; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 44px;
+    }
+
+    .feature-number {
+      color: #506074;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(99, 227, 255, 0.24);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(0, 184, 255, 0.22), rgba(0, 184, 255, 0.05));
+      color: var(--neon-bright);
+      box-shadow: 0 0 32px rgba(0, 184, 255, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    }
+
+    .feature-icon svg { width: 24px; height: 24px; }
+
+    .feature-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.038em;
+      line-height: 1.15;
+    }
+
+    .feature-card > p {
+      max-width: 310px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+      line-height: 1.7;
+    }
+
+    .card-visual {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .alarm-visual,
+    .stopwatch-visual,
+    .world-visual {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    }
+
+    .alarm-visual { padding: 14px 15px; }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .visual-top span,
+    .stopwatch-copy span {
+      color: #6e8094;
+      font-size: 0.59rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .visual-top strong {
+      color: #effcff;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.035em;
+    }
+
+    .week-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .day {
+      width: 26px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #5f7085;
+      font-size: 0.58rem;
+      font-weight: 800;
+    }
+
+    .day.is-on {
+      border: 1px solid rgba(99, 227, 255, 0.24);
+      background: rgba(0, 184, 255, 0.16);
+      color: #bdf3ff;
+      box-shadow: 0 0 14px rgba(0, 184, 255, 0.1);
+    }
+
+    .stopwatch-visual {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 15px;
+    }
+
+    .stopwatch-ring {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--neon-bright) 0deg 250deg, rgba(255, 255, 255, 0.07) 250deg 360deg);
+      box-shadow: 0 0 26px rgba(0, 184, 255, 0.12);
+    }
+
+    .stopwatch-ring::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: #0b1118;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .stopwatch-ring span {
+      position: relative;
+      z-index: 1;
+      color: #dff9ff;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    .stopwatch-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .stopwatch-copy strong {
+      color: #effcff;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .world-visual { padding: 7px 14px; }
+
+    .city-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    }
+
+    .city-row:last-child { border-bottom: 0; }
+
+    .city {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #a4b2c4;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .city-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neon-bright);
+      box-shadow: 0 0 8px rgba(99, 227, 255, 0.7);
+    }
+
+    .city-row:nth-child(2) .city-dot { background: #5d8cff; box-shadow: 0 0 8px rgba(93, 140, 255, 0.65); }
+    .city-row:nth-child(3) .city-dot { background: #a883ff; box-shadow: 0 0 8px rgba(168, 131, 255, 0.65); }
+
+    .city-time {
+      color: #e7f8ff;
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 24px 34px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      color: #59687b;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      text-align: center;
+    }
+
+    .site-footer p { margin: 0; }
+
+    /* Download dialog */
+    .download-dialog {
+      width: min(440px, calc(100% - 32px));
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 28px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .download-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.74);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .download-dialog[open] { animation: dialogIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+    .dialog-card {
+      position: relative;
+      padding: 34px 28px 28px;
+      border: 1px solid rgba(99, 227, 255, 0.22);
+      border-radius: 28px;
+      background:
+        radial-gradient(90% 50% at 50% 0%, rgba(0, 184, 255, 0.17), transparent 70%),
+        linear-gradient(180deg, #101720 0%, #080b10 100%);
+      box-shadow: 0 45px 110px rgba(0, 0, 0, 0.72), 0 0 80px rgba(0, 184, 255, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .dialog-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      color: #8f9db0;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .dialog-close:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+
+    .dialog-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #7aeaff 0%, #00b8ff 55%, #0077ff 100%);
+      color: #00151f;
+      box-shadow: 0 0 40px rgba(0, 184, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .dialog-icon svg { width: 31px; height: 31px; }
+
+    .dialog-kicker {
+      margin: 18px 0 6px;
+      color: var(--neon-bright);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .download-dialog h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.048em;
+    }
+
+    .download-dialog .dialog-text {
+      max-width: 330px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.7;
+    }
+
+    .platform-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin: 22px 0 20px;
+    }
+
+    .platform-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      color: #c9d6e5;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .platform-pill svg { width: 15px; height: 15px; }
+
+    .platform-pill em {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(0, 184, 255, 0.12);
+      color: #92ebff;
+      font-size: 0.54rem;
+      font-style: normal;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Reveal on scroll */
+    html.js [data-reveal] {
+      opacity: 0;
+      translate: 0 22px;
+      transition: opacity 0.72s ease var(--reveal-delay, 0ms), translate 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+    }
+
+    html.js [data-reveal].is-visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    /* Animations */
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(99, 227, 255, 0.09), 0 0 14px rgba(99, 227, 255, 0.75); }
+      50% { box-shadow: 0 0 0 7px rgba(99, 227, 255, 0.03), 0 0 20px rgba(99, 227, 255, 1); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    @keyframes floatChip {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes blinkColon {
+      0%, 48% { opacity: 1; }
+      49%, 100% { opacity: 0.35; }
+    }
+
+    @keyframes dialogIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-top: 132px;
+        text-align: center;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero h1 { max-width: 820px; }
+      .hero-lede { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .phone-stage { width: 100%; max-width: 540px; min-height: 625px; margin: 10px auto 0; }
+      .features { padding-top: 86px; }
+    }
+
+    @media (max-width: 840px) {
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .card-top { margin-bottom: 28px; }
+      .features { padding-bottom: 86px; }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        top: 10px;
+        padding: 0 10px;
+      }
+
+      .nav {
+        height: 58px;
+        gap: 6px;
+        padding: 0 8px 0 12px;
+      }
+
+      .brand { gap: 8px; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+      .brand-mark svg { width: 18px; height: 18px; }
+      .brand-name { font-size: 0.97rem; }
+
+      .nav-links {
+        gap: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+
+      .nav-link { padding: 7px 8px; font-size: 0.73rem; }
+
+      .btn-nav {
+        gap: 5px;
+        padding: 9px 11px;
+        font-size: 0.74rem;
+      }
+
+      .btn-nav svg { width: 13px; height: 13px; }
+
+      .hero { padding: 112px 20px 54px; }
+
+      .eyebrow {
+        margin-bottom: 20px;
+        padding: 7px 11px 7px 10px;
+        font-size: 0.63rem;
+        letter-spacing: 0.1em;
+      }
+
+      .hero h1 { font-size: clamp(3.1rem, 15.5vw, 4.65rem); }
+
+      .hero-lede {
+        margin-top: 22px;
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .hero-meta {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.72rem;
+      }
+
+      .phone-stage {
+        min-height: 572px;
+        margin: 0 auto;
+      }
+
+      .phone-stage::before { width: 340px; height: 340px; }
+      .orbit-one { width: 350px; height: 350px; }
+      .orbit-two { width: 430px; height: 430px; }
+
+      .phone {
+        width: 270px;
+        height: 554px;
+        border-radius: 46px;
+      }
+
+      .phone-screen {
+        padding: 14px 15px 12px;
+        border-radius: 37px;
+      }
+
+      .dynamic-island { top: 9px; width: 82px; height: 23px; }
+      .phone-status { margin-bottom: 12px; }
+      .app-top { margin-bottom: 4px; }
+      .phone-time { font-size: 3.15rem; }
+      .phone-time .seconds { font-size: 0.95rem; margin-top: 7px; }
+      .mini-card { padding: 9px 10px; }
+      .mini-card strong { font-size: 0.9rem; }
+
+      .float-chip {
+        gap: 8px;
+        padding: 9px 10px;
+        border-radius: 14px;
+      }
+
+      .float-chip small { font-size: 0.49rem; }
+      .float-chip strong { font-size: 0.82rem; }
+      .chip-icon { width: 27px; height: 27px; border-radius: 9px; }
+      .chip-ring { width: 25px; height: 25px; }
+      .chip-alarm { top: 38px; left: 0; }
+      .chip-focus { right: 0; bottom: 34px; }
+
+      .features { padding: 72px 20px 72px; }
+      .section-head { margin-bottom: 30px; }
+      .section-desc { font-size: 0.92rem; }
+
+      .feature-card {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      .card-visual { padding-top: 22px; }
+      .site-footer { padding: 24px 20px 28px; font-size: 0.71rem; }
+
+      .dialog-card { padding: 32px 22px 22px; }
+      .download-dialog h2 { font-size: 1.68rem; }
+    }
+
+    @media (max-width: 350px) {
+      .brand-name { display: none; }
+      .nav { padding-left: 9px; }
+      .nav-link { padding: 6px 7px; }
+      .btn-nav { padding: 8px 10px; }
+      .hero { padding-left: 16px; padding-right: 16px; }
+      .hero h1 { font-size: 3rem; }
+      .phone { width: 254px; height: 528px; }
+      .phone-time { font-size: 2.95rem; }
+      .chip-alarm { left: -4px; top: 34px; }
+      .chip-focus { right: -4px; bottom: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      html.js [data-reveal] {
+        opacity: 1;
+        translate: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav" id="site-nav" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Clock Pro home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M12 7.5V12l3.2 2"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Clock<span>Pro</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link is-active" href="#home" data-nav-link="home">Home</a>
+        <a class="nav-link" href="#features" data-nav-link="features">Features</a>
+      </div>
+
+      <button class="btn btn-nav" type="button" data-open-download aria-haspopup="dialog">
+        Download
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v11"></path>
+          <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
+          <path d="M5 20h14"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Time, beautifully in control
+        </div>
+
+        <h1 id="hero-title">Your Time,<br><span class="gradient-text">Your Style.</span></h1>
+
+        <p class="hero-lede">Meet Clock Pro — a beautifully focused alarm, stopwatch, and world clock made to keep every second effortlessly yours.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">
+            Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+
+          <div class="hero-meta" aria-label="Included tools">
+            <span>Alarm</span><i aria-hidden="true"></i>
+            <span>Stopwatch</span><i aria-hidden="true"></i>
+            <span>World Clock</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-stage" data-reveal style="--reveal-delay: 120ms;">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+
+        <div class="float-chip chip-alarm" aria-hidden="true">
+          <span class="chip-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+          </span>
+          <span>
+            <small>Next alarm</small>
+            <strong>07:00</strong>
+          </span>
+        </div>
+
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="dynamic-island" aria-hidden="true"></div>
+
+            <div class="phone-status" aria-hidden="true">
+              <span id="status-time">09:41</span>
+              <span class="status-icons">
+                <svg viewBox="0 0 16 12" fill="currentColor"><rect x="0.5" y="8" width="2.2" height="3.5" rx="0.7"></rect><rect x="4.3" y="5.7" width="2.2" height="5.8" rx="0.7"></rect><rect x="8.1" y="3.2" width="2.2" height="8.3" rx="0.7"></rect><rect x="11.9" y="0.8" width="2.2" height="10.7" rx="0.7"></rect></svg>
+                <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.3 4.3a9.5 9.5 0 0 1 13.4 0"></path><path d="M3.8 6.8a5.8 5.8 0 0 1 8.4 0"></path><circle cx="8" cy="9.8" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+                <svg viewBox="0 0 18 12" fill="none"><rect x="0.7" y="1" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.1"></rect><rect x="2.2" y="2.5" width="9.3" height="7" rx="1.3" fill="currentColor"></rect><path d="M16 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
+              </span>
+            </div>
+
+            <div class="app-top">
+              <div class="app-brand">
+                <span class="app-dot" aria-hidden="true"></span>
+                Clock Pro
+              </div>
+              <span class="avatar" aria-hidden="true">CP</span>
+            </div>
+
+            <div class="clock-hero">
+              <div class="phone-time" aria-label="Current local time">
+                <span id="phone-hours">10</span>
+                <span class="time-colon" aria-hidden="true">:</span>
+                <span id="phone-minutes">24</span>
+                <span class="seconds" id="phone-seconds">36</span>
+              </div>
+              <p class="phone-date" id="phone-date">Tuesday, 23 December</p>
+            </div>
+
+            <div class="next-alarm">
+              <span class="alarm-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                  <path d="M10 21h4"></path>
+                </svg>
+              </span>
+              <div class="alarm-copy">
+                <span>Next alarm</span>
+                <strong>07:00 <em id="alarm-countdown">in 8h 12m</em></strong>
+              </div>
+              <button class="toggle is-on" type="button" role="switch" aria-checked="true" aria-label="Toggle 7 AM alarm">
+                <span></span>
+              </button>
+            </div>
+
+            <div class="mini-grid">
+              <div class="mini-card">
+                <span class="mini-label">Stopwatch</span>
+                <strong id="mini-stopwatch">00:00.00</strong>
+                <div class="mini-line" aria-hidden="true"><span></span></div>
+              </div>
+              <div class="mini-card">
+                <span class="mini-label">Dhaka</span>
+                <strong id="mini-dhaka">10:24</strong>
+                <span class="mini-sub">Your timezone</span>
+              </div>
+            </div>
+
+            <div class="phone-nav" aria-hidden="true">
+              <span class="is-active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7 9 7"></path><path d="M5.5 9.5V20h13V9.5"></path><path d="M9.5 20v-5h5v5"></path></svg>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a15 15 0 0 1 0 18"></path><path d="M12 3a15 15 0 0 0 0 18"></path></svg>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10"></path><circle cx="17" cy="7" r="2.2"></circle><path d="M20 17H10"></path><circle cx="7" cy="17" r="2.2"></circle></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-chip chip-focus" aria-hidden="true">
+          <span class="chip-ring"></span>
+          <span>
+            <small>Focus mode</small>
+            <strong>25:00</strong>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="section-kicker">Made for every moment</p>
+          <h2 id="features-title">Small tools.<br><span class="gradient-text">Total control.</span></h2>
+        </div>
+        <p class="section-desc">Three beautifully simple tools, one distraction-free home for your time.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card" data-reveal style="--reveal-delay: 40ms;">
+          <div class="card-top">
+            <span class="feature-number">01</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                <path d="M10 21h4"></path>
+              </svg>
+            </span>
+          </div>
+          <h3>Alarm</h3>
+          <p>Wake up on your terms with gentle, reliable alarms that fit your rhythm.</p>
+          <div class="card-visual alarm-visual" aria-hidden="true">
+            <div class="visual-top">
+              <span>Wake up</span>
+              <strong>07:00</strong>
+            </div>
+            <div class="week-row">
+              <span class="day">M</span>
+              <span class="day">T</span>
+              <span class="day">W</span>
+              <span class="day">T</span>
+              <span class="day is-on">F</span>
+              <span class="day is-on">S</span>
+              <span class="day is-on">S</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-card" data-reveal style="--reveal-delay: 110ms;">
+          <div class="card-top">
+            <span class="feature-number">02</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="7"></circle>
+                <path d="M12 13V9"></path>
+                <path d="M9 2.5h6"></path>
+                <path d="M12 2.5V5"></path>
+                <path d="m18.5 6.2 1.4-1.4"></path>
+              </svg>
+            </span>
+          </div>
+          <h3>Stopwatch</h3>
+          <p>Capture every lap with razor-sharp precision, from workouts to deep-focus sprints.</p>
+          <div class="card-visual stopwatch-visual" aria-hidden="true">
+            <div class="stopwatch-ring"><span>24</span></div>
+            <div class="stopwatch-copy">
+              <span>Lap 03</span>
+              <strong>00:24.68</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-card" data-reveal style="--reveal-delay: 180ms;">
+          <div class="card-top">
+            <span class="feature-number">03</span>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a15 15 0 0 1 0 18"></path>
+                <path d="M12 3a15 15 0 0 0 0 18"></path>
+              </svg>
+            </span>
+          </div>
+          <h3>World Clock</h3>
+          <p>Keep everyone close, wherever they are, with live times across every timezone.</p>
+          <div class="card-visual world-visual" aria-hidden="true">
+            <div class="city-row">
+              <span class="city"><i class="city-dot"></i>Dhaka</span>
+              <span class="city-time" id="world-dhaka">10:24</span>
+            </div>
+            <div class="city-row">
+              <span class="city"><i class="city-dot"></i>London</span>
+              <span class="city-time" id="world-london">04:24</span>
+            </div>
+            <div class="city-row">
+              <span class="city"><i class="city-dot"></i>New York</span>
+              <span class="city-time" id="world-new-york">23:24</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Clock Pro. All rights reserved.</p>
+  </footer>
+
+  <dialog class="download-dialog" id="download-dialog" aria-labelledby="download-title">
+    <div class="dialog-card">
+      <button class="dialog-close" type="button" data-close-download aria-label="Close download dialog">&times;</button>
+      <div class="dialog-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.5"></circle>
+          <path d="M12 7.5V12l3.2 2"></path>
+        </svg>
+      </div>
+      <p class="dialog-kicker">Almost time</p>
+      <h2 id="download-title">Clock Pro is coming soon.</h2>
+      <p class="dialog-text">The mobile app is being polished for iOS and Android. Check back shortly — your time, your style is nearly here.</p>
+      <div class="platform-row" aria-label="Coming soon on iOS and Android">
+        <span class="platform-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 12.6c0-2 1.6-3 1.7-3.1a4.9 4.9 0 0 0-3.9-2.1c-1.6-.2-3.2 1-4 1s-2.1-1-3.5-.9A5.2 5.2 0 0 0 2.6 10c-1.7 2.9-.4 7.1 1.2 9.4.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.2 2.9-2.3a10 10 0 0 0 1.3-2.6 4.2 4.2 0 0 1-2.2-4.2ZM14 5.8a4.1 4.1 0 0 0 .9-2.9 4.2 4.2 0 0 0-2.9 1.5 4 4 0 0 0-1 2.8 3.5 3.5 0 0 0 3-1.4Z"></path></svg>
+          iOS <em>Soon</em>
+        </span>
+        <span class="platform-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5 3 6.2v11.6l2-2.3"></path><rect x="5" y="6" width="14" height="12" rx="2"></rect><path d="M9 10.2v3.6l3.2-1.8L9 10.2Z" fill="currentColor" stroke="none"></path></svg>
+          Android <em>Soon</em>
+        </span>
+      </div>
+      <button class="btn btn-primary btn-full" type="button" data-close-download>Back to home</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const pad = function (value) { return String(value).padStart(2, "0"); };
+      const dialogsSupported = typeof HTMLDialogElement !== "undefined" && typeof HTMLDialogElement.prototype.showModal === "function";
+
+      /* Reveal on scroll */
+      const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+      } else {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+      }
+
+      /* Header state and active navigation */
+      const nav = document.getElementById("site-nav");
+      const featuresSection = document.getElementById("features");
+      const homeSection = document.getElementById("home");
+      const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
+      let framePending = false;
+
+      function updatePageState() {
+        const y = window.scrollY || window.pageYOffset;
+        if (nav) nav.classList.toggle("is-scrolled", y > 16);
+
+        if (featuresSection && homeSection) {
+          const threshold = featuresSection.offsetTop - window.innerHeight * 0.42;
+          const active = y >= threshold ? "features" : "home";
+          navLinks.forEach(function (link) {
+            const isActive = link.getAttribute("data-nav-link") === active;
+            link.classList.toggle("is-active", isActive);
+            if (isActive) {
+              link.setAttribute("aria-current", "page");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        }
+        framePending = false;
+      }
+
+      function requestPageUpdate() {
+        if (!framePending) {
+          framePending = true;
+          window.requestAnimationFrame(updatePageState);
+        }
+      }
+
+      window.addEventListener("scroll", requestPageUpdate, { passive: true });
+      window.addEventListener("resize", requestPageUpdate);
+      updatePageState();
+
+      /* Live clocks */
+      const statusTime = document.getElementById("status-time");
+      const phoneHours = document.getElementById("phone-hours");
+      const phoneMinutes = document.getElementById("phone-minutes");
+      const phoneSeconds = document.getElementById("phone-seconds");
+      const phoneDate = document.getElementById("phone-date");
+      const alarmCountdown = document.getElementById("alarm-countdown");
+      const alarmToggle = document.querySelector(".toggle");
+      const zoneFormatters = {
+        dhaka: new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+        london: new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+        newYork: new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      };
+      const worldTargets = {
+        dhaka: document.getElementById("world-dhaka"),
+        london: document.getElementById("world-london"),
+        newYork: document.getElementById("world-new-york")
+      };
+      let alarmEnabled = true;
+
+      function timeInZone(formatter, date) {
+        return formatter.format(date).replace(/^24/, "00");
+      }
+
+      function updateAlarmCountdown(now) {
+        if (!alarmCountdown) return;
+        if (!alarmEnabled) {
+          alarmCountdown.textContent = "Alarm off";
+          return;
+        }
+        const target = new Date(now);
+        target.setHours(7, 0, 0, 0);
+        if (target <= now) target.setDate(target.getDate() + 1);
+        const totalMinutes = Math.max(1, Math.ceil((target - now) / 60000));
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+        alarmCountdown.textContent = "in " + hours + "h " + minutes + "m";
+      }
+
+      function updateClocks() {
+        const now = new Date();
+        const hours = pad(now.getHours());
+        const minutes = pad(now.getMinutes());
+        const seconds = pad(now.getSeconds());
+
+        if (statusTime) statusTime.textContent = hours + ":" + minutes;
+        if (phoneHours) phoneHours.textContent = hours;
+        if (phoneMinutes) phoneMinutes.textContent = minutes;
+        if (phoneSeconds) phoneSeconds.textContent = seconds;
+
+        if (phoneDate) {
+          phoneDate.textContent = new Intl.DateTimeFormat("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long"
+          }).format(now);
+        }
+
+        const dhakaTime = timeInZone(zoneFormatters.dhaka, now);
+        Object.keys(worldTargets).forEach(function (zone) {
+          const target = worldTargets[zone];
+          if (target) target.textContent = timeInZone(zoneFormatters[zone], now);
+        });
+
+        const miniDhaka = document.getElementById("mini-dhaka");
+        if (miniDhaka) miniDhaka.textContent = dhakaTime;
+        updateAlarmCountdown(now);
+      }
+
+      updateClocks();
+      window.setInterval(updateClocks, 1000);
+
+      if (alarmToggle) {
+        alarmToggle.addEventListener("click", function () {
+          alarmEnabled = !alarmEnabled;
+          alarmToggle.classList.toggle("is-on", alarmEnabled);
+          alarmToggle.setAttribute("aria-checked", String(alarmEnabled));
+          updateAlarmCountdown(new Date());
+        });
+      }
+
+      /* Live stopwatch display */
+      const stopwatchEl = document.getElementById("mini-stopwatch");
+      const stopwatchStart = performance.now();
+      function updateStopwatch() {
+        if (!stopwatchEl || reduceMotion) return;
+        const elapsed = Math.max(0, (performance.now() - stopwatchStart) / 1000);
+        const mins = pad(Math.floor(elapsed / 60));
+        const secs = (elapsed % 60).toFixed(2).padStart(5, "0");
+        stopwatchEl.textContent = mins + ":" + secs;
+      }
+      if (stopwatchEl && !reduceMotion) {
+        updateStopwatch();
+        window.setInterval(updateStopwatch, 52);
+      }
+
+      /* Pointer-following glow on feature cards */
+      if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".feature-card").forEach(function (card) {
+          card.addEventListener("pointermove", function (event) {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
+            card.style.setProperty("--my", (event.clientY - rect.top) + "px");
+          });
+        });
+      }
+
+      /* Download dialog */
+      const dialog = document.getElementById("download-dialog");
+      if (dialog) {
+        const openDialog = function () {
+          if (dialogsSupported) {
+            if (!dialog.open) dialog.showModal();
+          } else {
+            dialog.setAttribute("open", "");
+          }
+        };
+
+        const closeDialog = function () {
+          if (dialogsSupported) {
+            if (dialog.open) dialog.close();
+          } else {
+            dialog.removeAttribute("open");
+          }
+        };
+
+        document.querySelectorAll("[data-open-download]").forEach(function (button) {
+          button.addEventListener("click", openDialog);
+        });
+
+        document.querySelectorAll("[data-close-download]").forEach(function (button) {
+          button.addEventListener("click", closeDialog);
+        });
+
+        dialog.addEventListener("click", function (event) {
+          if (event.target === dialog) closeDialog();
+        });
+      }
+
+      /* Footer year */
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
